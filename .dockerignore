@@ -1,0 +1,7 @@
+.git
+.cache
+k8s
+README.md
+bin
+*.db
+*.sqlite

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: webhook-receiver
+  labels:
+    app.kubernetes.io/name: webhook-receiver
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: webhook-receiver
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Webhook Receiver</title>
+    <link rel="stylesheet" href="/ui/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Webhook Receiver</h1>
+          <p>Принятые запросы, заголовки, тело и выданный ответ.</p>
+        </div>
+        <button id="refresh" type="button">Обновить</button>
+      </header>
+
+      <section class="filters">
+        <input id="search" type="search" placeholder="Поиск по заголовкам или телу запроса" autocomplete="off">
+        <select id="page-size" aria-label="Размер страницы">
+          <option value="10">10</option>
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </section>
+
+      <section id="state" class="state">Загрузка...</section>
+      <section class="table-wrap" aria-live="polite">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Status</th>
+              <th>URL</th>
+              <th>X-Wh-Request-Id</th>
+              <th>Body</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="list"></tbody>
+        </table>
+      </section>
+
+      <nav class="pagination" aria-label="Пагинация">
+        <button id="prev" type="button">Назад</button>
+        <span id="page-info"></span>
+        <button id="next" type="button">Вперед</button>
+      </nav>
+    </main>
+
+    <script src="/ui/app.js"></script>
+  </body>
+</html>
